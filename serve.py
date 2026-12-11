@@ -17,7 +17,8 @@ _BRAIN = pathlib.Path.home() / 'bankstore-brain' / 'outputs'
 OUT = pathlib.Path(os.environ.get('DESIGN_EDIT_OUT') or (_BRAIN / 'design-edits' if _BRAIN.is_dir() else pathlib.Path.home() / 'design-edits')).expanduser()
 DROP = {'content-security-policy', 'content-security-policy-report-only', 'x-frame-options', 'content-length',
         'content-encoding', 'transfer-encoding', 'connection', 'strict-transport-security'}
-INJECT = ('<link rel="stylesheet" href="/__de/overlay.css"><link rel="stylesheet" href="/__de/tw.css">'
+# overlay.css живе тільки в shadow root панелі: на сторінці його класи (.card, .bar, .tabs, .f) ламали чужу розкладку (CRM, 11.12)
+INJECT = ('<link rel="stylesheet" href="/__de/tw.css">'
           + ''.join(f'<script src="/__de/{n}" defer></script>' for n in
                     ('core.js', 'select.js', 'fields.js', 'panel.js', 'harvest.js', 'vendor/kiwi.js', 'vendor/fzstd.js', 'figdecode.js', 'figrender.js', 'paste.js', 'modal.js', 'components.js', 'export.js')))
 
@@ -49,6 +50,7 @@ def decode(body, enc):
 
 
 class H(http.server.BaseHTTPRequestHandler):
+    extra_css = ""
     target = ''
     project = 'site'
 
@@ -145,7 +147,7 @@ class H(http.server.BaseHTTPRequestHandler):
         ctype = resp.headers.get('Content-Type', '')
         if 'text/html' in ctype and b'</body>' in data.lower():
             i = data.lower().rfind(b'</body>')
-            data = data[:i] + INJECT.encode() + data[i:]
+            data = data[:i] + (INJECT + H.extra_css).encode() + data[i:]
         extra = [(k, v) for k, v in resp.headers.items() if k.lower() not in DROP and k.lower() != 'content-type']
         origin = urllib.parse.urlparse(self.target)
         extra = [(k, v.replace(f'{origin.scheme}://{origin.netloc}', '')) if k.lower() == 'location' else (k, v) for k, v in extra]
@@ -183,9 +185,11 @@ def main():
     ap.add_argument('target', help='адреса проєкту, напр. http://localhost:8798')
     ap.add_argument('--project', default='site', help='імʼя теки для правок')
     ap.add_argument('--port', type=int, default=8930)
+    ap.add_argument('--css', help='свій CSS-файл поверх сторінки, напр. сховати меню й лишити тільки картку')
     a = ap.parse_args()
     if not re.match(r'https?://', a.target):
         sys.exit('target має починатися з http:// або https://')
+    H.extra_css = f'<style id="__de-extra">{pathlib.Path(a.css).expanduser().read_text()}</style>' if a.css else ''
     H.target, H.project = a.target, re.sub(r'[^a-z0-9\-]', '-', a.project.lower())
     print(f'[design-edit] {a.target} → http://localhost:{a.port}  (правки: {OUT / H.project})', flush=True)
     Server(('127.0.0.1', a.port), H).serve_forever()
