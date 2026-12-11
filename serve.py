@@ -19,7 +19,7 @@ DROP = {'content-security-policy', 'content-security-policy-report-only', 'x-fra
         'content-encoding', 'transfer-encoding', 'connection', 'strict-transport-security'}
 INJECT = ('<link rel="stylesheet" href="/__de/overlay.css"><link rel="stylesheet" href="/__de/tw.css">'
           + ''.join(f'<script src="/__de/{n}" defer></script>' for n in
-                    ('core.js', 'select.js', 'fields.js', 'panel.js', 'harvest.js', 'paste.js', 'modal.js', 'components.js', 'export.js')))
+                    ('core.js', 'select.js', 'fields.js', 'panel.js', 'harvest.js', 'vendor/kiwi.js', 'vendor/fzstd.js', 'figdecode.js', 'figrender.js', 'paste.js', 'modal.js', 'components.js', 'export.js')))
 
 
 def catalog(project=''):
@@ -74,7 +74,7 @@ class H(http.server.BaseHTTPRequestHandler):
             return self._send(200, json.dumps(meta, ensure_ascii=False).encode(), 'application/json')
         name = path.split('/__de/', 1)[1]
         f = ASSETS / name
-        if not re.fullmatch(r'[a-z\-]+\.(js|css)', name) or not f.exists():
+        if not re.fullmatch(r'(vendor/)?[a-z\-]+\.(js|css)', name) or not f.exists():
             return self._send(404, b'not found', 'text/plain')
         ctype = 'text/css' if name.endswith('.css') else 'text/javascript'
         self._send(200, f.read_bytes(), ctype + '; charset=utf-8')
@@ -113,6 +113,9 @@ class H(http.server.BaseHTTPRequestHandler):
             item['figma'] = {**(item.get('figma') or {}), 'clip': f'catalog/figma-clips/{stamp}.html'}
         f = CATALOG / 'mine.json'
         cur = json.loads(f.read_text()) if f.exists() else {'source': 'Мої', 'items': []}
+        fk = (item.get('figma') or {})
+        if fk.get('pasteID'):  # та сама копія з Figma вдруге — замінюємо, а не дублюємо
+            cur['items'] = [i for i in cur['items'] if not ((i.get('figma') or {}).get('pasteID') == fk['pasteID'] and (i.get('figma') or {}).get('fileKey') == fk.get('fileKey'))]
         cur['items'].insert(0, item)
         f.write_text(json.dumps(cur, ensure_ascii=False, indent=1))
         print(f'[design-edit] у бібліотеку додано «{item.get("name")}» ({item.get("kind")})', flush=True)

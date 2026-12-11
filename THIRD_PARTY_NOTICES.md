@@ -35,3 +35,9 @@ SOFTWARE.
 ```
 
 Components pasted by users from sites such as figcomponents.com (CC BY 4.0) stay in the local, git-ignored `catalog/mine.json`. Credit the author when such a component goes into a product.
+
+## kiwi-schema 0.5.0 — overlay/vendor/kiwi.js
+Copyright (c) 2016-2023 Evan Wallace. MIT. https://github.com/evanw/kiwi — full text: overlay/vendor/LICENSE-kiwi-schema
+
+## fzstd 0.1.1 — overlay/vendor/fzstd.js
+Copyright (c) 2020 Arjun Barrett. MIT. https://github.com/101arrowz/fzstd — full text: overlay/vendor/LICENSE-fzstd

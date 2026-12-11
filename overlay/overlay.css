@@ -93,3 +93,4 @@
 .mbox .where { font-size: 12px; color: #6B7280 }
 @media (max-width: 760px) { .mbox { width: 100vw; height: 100vh; border-radius: 0 } .mstage { padding: 12px 44px } }
 .mbox .sp { flex: 1 }
+.figpv { zoom: .42; max-height: none } .figpv > div { margin: 0 auto }

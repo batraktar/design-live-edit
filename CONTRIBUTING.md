@@ -59,6 +59,9 @@
 | `overlay/modal.js` | большой просмотр компонента |
 | `overlay/harvest.js` | сбор компонентов с текущей страницы |
 | `overlay/paste.js` | вставка из буфера: Figma, HTML, ссылка, картинка |
+| `overlay/figdecode.js` | разбор буфера Figma (fig-kiwi) в браузере |
+| `overlay/figrender.js` | узлы Figma → HTML с inline-стилями |
+| `overlay/vendor/` | kiwi-schema и fzstd (MIT), без сборки |
 | `overlay/export.js` | JSON и MD для Claude |
 | `import/` | пересборка библиотек (Tailwind v4 с префиксом `tw:`, изоляция CSS Uiverse) |
 | `skill/SKILL.md` | инструкция для Claude: когда спрашивать, как запускать, как применять правки |
