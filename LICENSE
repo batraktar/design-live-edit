@@ -1,0 +1,39 @@
+design-live-edit — Proprietary License
+Copyright (c) 2026 batraktar (https://github.com/batraktar). All rights reserved.
+
+This license covers the original code and documentation of this repository
+(serve.py, overlay/*.js except generated overlay/tw.css, overlay/overlay.css,
+import/*.py, scripts/, skill/, catalog/base.json, docs). Third-party components
+in catalog/lib-*.json and generated overlay/tw.css stay under their own MIT
+licenses — see THIRD_PARTY_NOTICES.md.
+
+1. Permitted use. A person who was personally invited by the copyright holder as
+   a collaborator of the repository github.com/batraktar/design-live-edit may
+   clone it and use the tool locally for their own work and for the work of the
+   team the copyright holder invited them for.
+
+2. Not permitted without written permission of the copyright holder:
+   a) forking the repository on GitHub or any other host, or keeping a copy of
+      it in any other repository, public or private;
+   b) publishing, sharing, sublicensing or giving the code to anyone who is not
+      an invited collaborator;
+   c) selling, renting, offering as a service, or including the code or a
+      derivative of it in any product, plugin, skill marketplace or package;
+   d) removing this license or the copyright notices.
+
+3. Improvements. Changes, fixes and improvements are made only as pull requests
+   to github.com/batraktar/design-live-edit. By opening a pull request the
+   contributor transfers to the copyright holder all rights to the contributed
+   change and confirms it contains no code under an incompatible license.
+
+4. Access ends when the copyright holder removes the collaborator. After that
+   all local copies must be deleted.
+
+5. The software is provided "as is", without warranty of any kind. The copyright
+   holder is not liable for any damage from its use.
+
+Коротко по-русски: пользоваться может только приглашённый участник репозитория.
+Форки, копии в другие репозитории, передача третьим лицам, продажа и встраивание
+в свои продукты запрещены. Улучшения — только pull request в этот репозиторий;
+отправляя PR, автор передаёт права на изменение владельцу. Сторонние компоненты
+(catalog/lib-*.json, overlay/tw.css) остаются под своими MIT-лицензиями.

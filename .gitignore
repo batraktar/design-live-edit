@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+import/node_modules/
+import/tmp*/
+# локальні дані кожного користувача
+catalog/mine.json
+catalog/figma-clips/
+catalog/project-*.json
+!catalog/project-example.json

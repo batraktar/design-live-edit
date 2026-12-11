@@ -1,0 +1,8 @@
+{
+ "source": "Проект Example",
+ "note": "Скопируй в project-<имя>.json: 12–20 компонентов в стиле проекта. Файлы project-*.json локальные и не попадают в git.",
+ "items": [
+  {"name": "Кнопка основная", "category": "Кнопка", "tags": ["кнопка", "cta"], "bg": "#ffffff",
+   "html": "<a href=\"#\" style=\"display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#111827;color:#fff;font:600 15px system-ui;text-decoration:none;white-space:nowrap\">Основная кнопка</a>"}
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "source": "Базові",
+ "items": [
+  {
+   "name": "Кнопка основна",
+   "tags": [
+    "button",
+    "кнопка",
+    "cta"
+   ],
+   "html": "<button style=\"font-family:Inter,system-ui,sans-serif;height:40px;padding:0 18px;border:0;border-radius:12px;background:linear-gradient(180deg,#3F92EA,#006EE3);color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 18px -8px rgba(0,110,227,.7)\">Почати</button>"
+  },
+  {
+   "name": "Кнопка другорядна",
+   "tags": [
+    "button",
+    "кнопка",
+    "secondary"
+   ],
+   "html": "<button style=\"font-family:Inter,system-ui,sans-serif;height:40px;padding:0 18px;border:1.5px solid #D5DBE5;border-radius:12px;background:#fff;color:#1D1D1F;font-weight:600;font-size:14px\">Детальніше</button>"
+  },
+  {
+   "name": "Бейдж статусу",
+   "tags": [
+    "badge",
+    "бейдж",
+    "статус",
+    "pill",
+    "мітка"
+   ],
+   "html": "<span style=\"font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;background:#E7F6EE;color:#137A4B;font-size:12px;font-weight:600\"><i style=\"width:6px;height:6px;border-radius:50%;background:#1FA463\"></i>Активний</span>"
+  },
+  {
+   "name": "Картка",
+   "tags": [
+    "card",
+    "картка",
+    "блок"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;padding:18px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 28px -10px rgba(16,24,40,.2);max-width:340px\"><div style=\"font-size:15px;font-weight:650;color:#1D1D1F\">Заголовок картки</div><p style=\"margin:6px 0 0;color:#5A5A60;font-size:13px;line-height:1.45\">Короткий опис у два рядки, щоб показати ритм тексту.</p></div>"
+  },
+  {
+   "name": "Плитка показника (KPI)",
+   "tags": [
+    "kpi",
+    "stat",
+    "показник",
+    "цифра",
+    "метрика"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #E6E9EF;min-width:150px\"><div style=\"font-size:12px;color:#5A5A60\">Нові ліди</div><div style=\"font-size:28px;font-weight:750;color:#1D1D1F;font-variant-numeric:tabular-nums\">128</div><div style=\"font-size:12px;color:#137A4B;font-weight:600\">▲ 12% за тиждень</div></div>"
+  },
+  {
+   "name": "Поле вводу",
+   "tags": [
+    "input",
+    "поле",
+    "форма",
+    "form"
+   ],
+   "html": "<label style=\"font-family:Inter,system-ui,sans-serif;display:grid;gap:6px;max-width:320px;font-size:12px;color:#5A5A60\">Email<input placeholder=\"name@company.com\" style=\"font-family:Inter,system-ui,sans-serif;height:40px;padding:0 12px;border-radius:10px;border:1px solid #D5DBE5;font-size:14px\"></label>"
+  },
+  {
+   "name": "Пошук",
+   "tags": [
+    "search",
+    "пошук",
+    "input"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;background:#F1F3F7;max-width:360px;color:#6B7280;font-size:14px\">🔍<span>Пошук…</span></div>"
+  },
+  {
+   "name": "Таби",
+   "tags": [
+    "tabs",
+    "таби",
+    "вкладки",
+    "перемикач"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#F1F3F7;font-size:13px;font-weight:600\"><span style=\"padding:6px 12px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)\">Усі</span><span style=\"padding:6px 12px;color:#5A5A60\">Активні</span><span style=\"padding:6px 12px;color:#5A5A60\">Архів</span></div>"
+  },
+  {
+   "name": "Попередження",
+   "tags": [
+    "alert",
+    "попередження",
+    "banner",
+    "повідомлення"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#FEF3C7;color:#92400E;font-size:13px;max-width:480px\"><b>Увага.</b> Номер телефону не підтверджено.</div>"
+  },
+  {
+   "name": "Аватар з імʼям",
+   "tags": [
+    "avatar",
+    "аватар",
+    "користувач",
+    "person"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;gap:10px\"><span style=\"width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(160deg,#A98BFF,#5B34D6)\">АП</span><div><div style=\"font-weight:600;font-size:14px;color:#1D1D1F\">Анна Петрова</div><div style=\"font-size:12px;color:#5A5A60\">CFO · Northwind</div></div></div>"
+  },
+  {
+   "name": "Прогрес-бар",
+   "tags": [
+    "progress",
+    "прогрес",
+    "шкала"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;max-width:360px\"><div style=\"display:flex;justify-content:space-between;font-size:12px;color:#5A5A60;margin-bottom:6px\"><span>Заповнено</span><b style=\"color:#1D1D1F\">72%</b></div><div style=\"height:8px;border-radius:99px;background:#E6E9EF\"><i style=\"display:block;width:72%;height:100%;border-radius:99px;background:linear-gradient(90deg,#006EE3,#A98BFF)\"></i></div></div>"
+  },
+  {
+   "name": "Рядок таблиці",
+   "tags": [
+    "table",
+    "таблиця",
+    "рядок",
+    "row",
+    "list"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:grid;grid-template-columns:1fr 120px 90px;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #E6E9EF;font-size:13px;max-width:560px\"><b>Northwind Trading</b><span style=\"color:#5A5A60\">12.12.2026</span><span style=\"color:#137A4B;font-weight:600\">Оплачено</span></div>"
+  },
+  {
+   "name": "Порожній стан",
+   "tags": [
+    "empty",
+    "порожньо",
+    "empty state",
+    "заглушка"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;padding:28px;border-radius:16px;border:1.5px dashed #D5DBE5;text-align:center;color:#5A5A60;max-width:380px\"><div style=\"font-size:26px\">🗂</div><div style=\"font-weight:600;color:#1D1D1F;margin-top:6px\">Тут поки порожньо</div><div style=\"font-size:13px;margin-top:4px\">Додайте перший запис, і він зʼявиться тут.</div></div>"
+  },
+  {
+   "name": "Чипи-фільтри",
+   "tags": [
+    "chips",
+    "чипи",
+    "фільтр",
+    "теги",
+    "tags"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600\"><span style=\"padding:6px 12px;border-radius:999px;background:#006EE3;color:#fff\">Усі</span><span style=\"padding:6px 12px;border-radius:999px;background:#F1F3F7\">Гарячі</span><span style=\"padding:6px 12px;border-radius:999px;background:#F1F3F7\">Холодні</span></div>"
+  },
+  {
+   "name": "Скляна плашка",
+   "tags": [
+    "glass",
+    "скло",
+    "hero",
+    "плашка"
+   ],
+   "html": "<div style=\"font-family:Inter,system-ui,sans-serif;padding:18px;border-radius:20px;background:linear-gradient(160deg,#171A48,#0B0D26);color:#fff;max-width:420px\"><div style=\"padding:14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)\"><b>Скляний блок</b><div style=\"font-size:12px;opacity:.7\">на темному фоні</div></div></div>"
+  }
+ ]
+}

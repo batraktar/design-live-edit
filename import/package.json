@@ -1,0 +1,17 @@
+{
+  "name": "design-edit-import",
+  "version": "1.0.0",
+  "description": "rebuild component libraries",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
