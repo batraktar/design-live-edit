@@ -94,3 +94,5 @@
 @media (max-width: 760px) { .mbox { width: 100vw; height: 100vh; border-radius: 0 } .mstage { padding: 12px 44px } }
 .mbox .sp { flex: 1 }
 .figpv { zoom: .42; max-height: none } .figpv > div { margin: 0 auto }
+.rd { display: grid; gap: 6px } .rd button { display: grid; gap: 2px; text-align: left; padding: 8px 10px; border-radius: 10px; background: #F6F7FA; border: 1px solid transparent }
+.rd button:hover { background: #EEF4FF; border-color: var(--sel) } .rd button b { font-size: 12.5px } .rd button small { font-size: 11px; color: #6B7280; font-weight: 400 }

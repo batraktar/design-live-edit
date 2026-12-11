@@ -13,7 +13,9 @@
     changes: changed().map((r) => {
       const c = { id: r.id, selector: r.selector, element: r.label, text: r.text, hint: r.hint }
       if (r.inserted) c.insert = r.inserted
-      if (Object.keys(r.style).length) c.style = Object.fromEntries(Object.entries(r.style).map(([p, v]) => [p, { from: r.before[p] ?? null, to: v }]))
+      if (r.replacedBy) c.replaced_by = r.replacedBy
+      const st = Object.entries(r.style).filter(([p]) => !(r.replacedBy && p === 'display'))
+      if (st.length) c.style = Object.fromEntries(st.map(([p, v]) => [p, { from: r.before[p] ?? null, to: v }]))
       if (r.variant) c.variant = r.variant
       if (r.move) c.move = { dx: r.move.dx, dy: r.move.dy, meaning: 'зсунути на dx/dy px відносно поточного місця' }
       if (r.textAfter != null) c.text_change = { from: r.textBefore, to: r.textAfter }
@@ -28,9 +30,11 @@
     if (j.note) L.push('', `> ${j.note.replace(/\n/g, '\n> ')}`)
     L.push('', `Усього правок: ${j.changes.length}. Для Claude: знайди кожен блок у коді за селектором і підказкою, внеси зміну в стилі/розмітку проєкту (не inline), збережи стиль бренду.`, '')
     j.changes.forEach((c, i) => {
-      L.push(`## ${i + 1}. ${c.insert ? 'Вставити «' + c.insert.name + '»' : c.element}${c.text ? ' — «' + c.text.slice(0, 50) + '»' : ''}`, '', `- Селектор: \`${c.selector}\``)
+      L.push(`## ${i + 1}. ${c.insert ? (c.insert.where === 'replace' ? '' : 'Вставити ') + '«' + c.insert.name + '»' : c.element}${c.text ? ' — «' + c.text.slice(0, 50) + '»' : ''}`, '', `- Селектор: \`${c.selector}\``)
       if (Object.keys(c.hint || {}).length) L.push(`- Підказка в коді: ${Object.entries(c.hint).map(([k, v]) => `\`${k}="${v}"\``).join(', ')}`)
-      if (c.insert) L.push(`- Вставити ${{ before: 'перед', after: 'після', inside: 'всередину' }[c.insert.where]} \`${c.insert.anchor}\` («${c.insert.anchorText}»)`, `- Компонент: ${c.insert.source}${c.insert.figma ? ' · Figma ' + (c.insert.figma.url || c.insert.figma.key || '') : ''}`, '', '```html', c.insert.html.trim(), '```')
+      if (c.insert) L.push(`- ${c.insert.where === 'replace' ? 'Поставити' : 'Вставити'} ${{ before: 'перед', after: 'після', inside: 'всередину', replace: 'замість' }[c.insert.where]} \`${c.insert.anchor}\` («${c.insert.anchorText}»)`, `- Компонент: ${c.insert.source}${c.insert.figma ? ' · Figma ' + (c.insert.figma.url || c.insert.figma.key || '') : ''}`, '', '```html', c.insert.html.trim(), '```')
+      if (c.insert?.desc) L.push(`- Що змінено: ${c.insert.desc}. Переробити оригінальний компонент так, щоб виглядав як HTML вище (стилі проєкту, не inline).`)
+      if (c.replaced_by) L.push(`- Замінено варіантом «${c.replaced_by}» — див. пункт «Редизайн» нижче`)
       if (c.variant) L.push(`- Варіант: ${c.variant}`)
       if (c.style) L.push('- Стилі:', ...Object.entries(c.style).map(([p, v]) => `  - \`${p}\`: ${v.from ?? '—'} → **${v.to}**`))
       if (c.move) L.push(`- Зсунути: ${c.move.dx}px по горизонталі, ${c.move.dy}px по вертикалі (переробити розкладкою, не translate)`)

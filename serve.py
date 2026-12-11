@@ -20,7 +20,7 @@ DROP = {'content-security-policy', 'content-security-policy-report-only', 'x-fra
 # overlay.css живе тільки в shadow root панелі: на сторінці його класи (.card, .bar, .tabs, .f) ламали чужу розкладку (CRM, 11.12)
 INJECT = ('<link rel="stylesheet" href="/__de/tw.css">'
           + ''.join(f'<script src="/__de/{n}" defer></script>' for n in
-                    ('core.js', 'select.js', 'fields.js', 'panel.js', 'harvest.js', 'vendor/kiwi.js', 'vendor/fzstd.js', 'figdecode.js', 'figrender.js', 'paste.js', 'modal.js', 'components.js', 'export.js')))
+                    ('core.js', 'select.js', 'fields.js', 'panel.js', 'harvest.js', 'vendor/kiwi.js', 'vendor/fzstd.js', 'figdecode.js', 'figrender.js', 'paste.js', 'redesign.js', 'modal.js', 'components.js', 'export.js')))
 
 
 def catalog(project=''):

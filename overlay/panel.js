@@ -29,14 +29,17 @@
         <div class="row"><button data-a="parent" title="Виділити більший блок, у якому лежить цей (Alt+↑)">↑ Більший блок</button><button data-a="child" title="Виділити перший елемент усередині (Alt+↓)">↓ Всередину</button>
         <button data-a="text">✎ Текст</button><button data-a="hide">${r?.hidden ? '◉ Показати' : '◌ Сховати'}</button><button data-a="reset">⟲ Скинути</button></div></header>
       <section><h4>Коментар для Claude</h4><textarea data-a="comment" rows="3" placeholder="Що тут не так і як має бути…">${esc(r?.comment || '')}</textarea></section>
-      <section><h4>Швидкі варіанти <small>клік — і готово</small></h4><div class="chips">${Object.keys(VARIANTS).map((k) => `<button data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div></section>
+      ${DE.renderRedesign ? DE.renderRedesign(el) : ''}
       ${DE.renderFields(el)}
+      <section><details><summary>Стиль блоку: фон, тінь, рамка</summary><div class="chips">${Object.keys(VARIANTS).map((k) => `<button data-v="${esc(k)}">${esc(k)}</button>`).join('')}</div></details></section>
       <section><details><summary>Для досвідчених: свій CSS</summary><div class="f"><input data-raw placeholder="напр. letter-spacing: .02em"></div></details></section>`
     insp.classList.add('open')
   }
 
+  for (const ev of ['pointerover', 'pointerout']) insp.addEventListener(ev, (e) => { if (DE.sel && DE.redesignEvent) DE.redesignEvent(e, DE.sel) })
   for (const ev of ['change', 'input', 'pointerdown', 'click']) insp.addEventListener(ev, (e) => {
     const el = DE.sel; if (!el) return
+    if (ev === 'click' && DE.redesignEvent?.(e, el)) return
     if (DE.fieldEvent(e, el, () => renderInsp(el))) return
     const t = e.composedPath()[0]
     if (ev === 'input' && t.dataset.a === 'comment') { DE.rec(el).comment = t.value; DE.emit('change') }
